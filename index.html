@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGV CPS — Main Web Server Menu</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>UGV Cyber-Physical Node — Main Server Menu</h1>
+    <div class="badge" id="serverOriginBadge">IP: loading...</div>
+  </header>
+
+  <div class="card">
+    <h2>1. Smartphone Sampling / Interrupt Period (T<sub>s</sub>)</h2>
+    <div class="row">
+      <div>
+        <label for="samplingTimeInput">Sampling Time T<sub>s</sub> (ms)</label>
+        <input type="number" id="samplingTimeInput" min="5" max="5000" step="1" value="50" />
+      </div>
+      <div style="padding-top: 18px;">
+        <button id="applySamplingBtn">Apply Sampling Time</button>
+      </div>
+      <div id="samplingStatus" style="padding-top: 18px; color: #3fb950; font-size: 0.9rem;"></div>
+    </div>
+
+    <h2>2. Bidirectional Network Latency (Ping)</h2>
+    <div class="row">
+      <div>
+        <label for="rxPingBox">Receive Ping (Smartphone → Operator, ms)</label>
+        <input type="text" id="rxPingBox" readonly value="0.00 ms" />
+      </div>
+      <div>
+        <label for="txPingBox">Send Ping (Operator → Smartphone, ms)</label>
+        <input type="text" id="txPingBox" readonly value="0.00 ms" />
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. UGV Operator Sub-Pages</h2>
+    <div class="grid-2">
+      <div>
+        <a class="btn-link" href="/control" id="controlPageBtn">Open Control &amp; Commands Page</a>
+        <div class="link-hint" id="controlLinkText"></div>
+        <p style="color:#8b949e; font-size:0.86rem;">
+          Switch between Manual mode (Circular Joystick) and Automatic mode (RL DDPG Controller), plus live dual cameras.
+        </p>
+      </div>
+      <div>
+        <a class="btn-link btn-success" href="/telemetry" id="telemetryPageBtn">Open Sensors &amp; Battery Telemetry Page</a>
+        <div class="link-hint" id="telemetryLinkText"></div>
+        <p style="color:#8b949e; font-size:0.86rem;">
+          Live real-time plots for Accelerometer (x,y,z), Magnetometer (x,y,z), Gyroscope (Pitch, Roll, Yaw), and Battery table.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Direct Python PC Streaming Endpoints (Vision &amp; DDPG)</h2>
+    <table>
+      <thead><tr><th>Stream / API</th><th>URL</th><th>Format</th></tr></thead>
+      <tbody id="pythonEndpointsBody"></tbody>
+    </table>
+  </div>
+
+  <script src="/js/ping_client.js"></script>
+  <script src="/js/main_menu.js"></script>
+</body>
+</html>

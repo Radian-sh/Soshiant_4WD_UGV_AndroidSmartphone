@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGV CPS — Control &amp; Commands</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>UGV Control &amp; Command Console</h1>
+    <div class="row" style="margin:0;">
+      <a class="btn-link btn-secondary" href="/">← Main Menu</a>
+      <a class="btn-link btn-success" href="/telemetry">Sensors Page →</a>
+    </div>
+  </header>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Controller Mode Selector</h2>
+      <div class="row">
+        <button id="manualModeBtn" class="btn-active">Manual Mode (Joystick)</button>
+        <button id="autoModeBtn" class="btn-secondary">Automatic Mode (RL DDPG)</button>
+        <button id="estopBtn" class="btn-danger">EMERGENCY STOP</button>
+      </div>
+      <div class="row">
+        <div>
+          <label>Active Mode</label>
+          <input type="text" id="activeModeBox" readonly value="MANUAL" />
+        </div>
+        <div>
+          <label>Throttle [-1.0, +1.0]</label>
+          <input type="text" id="throttleBox" readonly value="0.00" />
+        </div>
+        <div>
+          <label>Steering [-1.0, +1.0]</label>
+          <input type="text" id="steeringBox" readonly value="0.00" />
+        </div>
+      </div>
+
+      <div class="joystick-wrap" style="margin-top: 10px;">
+        <canvas id="joystickCanvas" width="260" height="260"></canvas>
+        <p id="joystickHint" style="color:#8b949e; font-size:0.85rem; margin-top:8px;">
+          Drag the circular joystick to steer &amp; drive in Manual Mode.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Live Dual Camera Feeds</h2>
+      <div style="margin-bottom: 12px;">
+        <label>Back (Primary Road) Camera — <code>/stream/back</code></label>
+        <img class="cam-feed" src="/stream/back" alt="Back Camera Stream" />
+      </div>
+      <div>
+        <label>Front Camera — <code>/stream/front</code></label>
+        <img class="cam-feed" src="/stream/front" alt="Front Camera Stream" />
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/control_page.js"></script>
+</body>
+</html>
