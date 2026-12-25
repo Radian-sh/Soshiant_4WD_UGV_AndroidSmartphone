@@ -1,0 +1,30 @@
+name: ugv_cps_app
+description: Smartphone-Aided Cyber-Physical UGV Payload App (C Core + Dart UI + JS Web Server)
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.1.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/web/index.html
+    - assets/web/control.html
+    - assets/web/telemetry.html
+    - assets/web/css/style.css
+    - assets/web/js/ping_client.js
+    - assets/web/js/main_menu.js
+    - assets/web/js/control_page.js
+    - assets/web/js/realtime_plot.js
+    - assets/web/js/telemetry_page.js
