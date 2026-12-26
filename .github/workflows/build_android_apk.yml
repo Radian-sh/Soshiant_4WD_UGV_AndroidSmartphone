@@ -46,6 +46,10 @@ jobs:
 
       - name: Bootstrap Android Gradle project & inject CMake/JNI overlay
         run: |
+          python3 -c "import PIL" 2>/dev/null || \
+            python3 -m pip install --quiet pillow || \
+            python3 -m pip install --quiet --break-system-packages pillow || \
+            (sudo apt-get update && sudo apt-get install -y python3-pil)
           python3 scripts/bootstrap_android.py --ndk-version 27.0.12077973
 
       - name: Get Flutter dependencies
