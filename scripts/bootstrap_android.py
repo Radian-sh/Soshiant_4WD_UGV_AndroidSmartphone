@@ -2,7 +2,8 @@
 """
 Bootstraps the Android platform directory using the runner's exact Flutter SDK,
 then applies the UGV CPS native CMake/NDK config, AndroidManifest, USB filter,
-and Java JNI bridge classes. Safe to run repeatedly in GitHub Actions or locally.
+Java JNI bridge classes, and custom launcher icon (UGV1_Icon.jpeg).
+Safe to run repeatedly in GitHub Actions or locally.
 """
 import argparse
 import os
@@ -136,6 +137,48 @@ def copy_overlay():
             print(f"[bootstrap] Installed {fname}")
 
 
+def install_app_icon():
+    from PIL import Image, ImageOps
+
+    candidates = [
+        "UGV1_Icon.jpeg",
+        os.path.join("assets", "UGV1_Icon.jpeg"),
+        os.path.join("assets", "icon", "UGV1_Icon.jpeg"),
+        os.path.join("assets", "images", "UGV1_Icon.jpeg"),
+    ]
+    icon_src = next((p for p in candidates if os.path.exists(p)), None)
+    if not icon_src:
+        raise FileNotFoundError(
+            f"UGV1_Icon.jpeg not found. Checked: {', '.join(candidates)}"
+        )
+
+    res_dir = os.path.join("android", "app", "src", "main", "res")
+
+    # Remove default adaptive XML if generated so Android uses the custom PNG icons
+    anydpi_dir = os.path.join(res_dir, "mipmap-anydpi-v26")
+    if os.path.exists(anydpi_dir):
+        shutil.rmtree(anydpi_dir)
+
+    densities = {
+        "mipmap-mdpi": 48,
+        "mipmap-hdpi": 72,
+        "mipmap-xhdpi": 96,
+        "mipmap-xxhdpi": 144,
+        "mipmap-xxxhdpi": 192,
+    }
+
+    resample = getattr(Image, "Resampling", Image).LANCZOS
+    with Image.open(icon_src) as raw_img:
+        img = ImageOps.exif_transpose(raw_img).convert("RGBA")
+        for folder, size in densities.items():
+            out_dir = os.path.join(res_dir, folder)
+            os.makedirs(out_dir, exist_ok=True)
+            resized = ImageOps.fit(img, (size, size), method=resample)
+            resized.save(os.path.join(out_dir, "ic_launcher.png"), format="PNG")
+
+    print(f"[bootstrap] Generated Android launcher icons from {icon_src}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ndk-version", default="27.0.12077973")
@@ -152,6 +195,7 @@ def main():
         ])
 
     copy_overlay()
+    install_app_icon()
 
     kts_path = os.path.join("android", "app", "build.gradle.kts")
     groovy_path = os.path.join("android", "app", "build.gradle")
