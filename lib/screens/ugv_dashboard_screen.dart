@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/ugv_controller_service.dart';
 import '../widgets/ethernet_status_window.dart';
 import '../widgets/sensor_telemetry_window.dart';
