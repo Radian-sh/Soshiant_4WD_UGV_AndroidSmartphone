@@ -44,7 +44,7 @@ class _UgvDashboardScreenState extends State<UgvDashboardScreen> {
         toolbarHeight: 38,
         backgroundColor: const Color(0xFF161B22),
         title: const Text(
-          'UGV CPS Smartphone Payload Node',
+          'Soshiant UGV I',
           style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         ),
         actions: [
