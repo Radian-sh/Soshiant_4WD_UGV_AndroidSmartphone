@@ -37,7 +37,7 @@ public class UgvForegroundService extends Service {
                 : new Notification.Builder(this);
 
         Notification notification = builder
-                .setContentTitle("UGV CPS Node Active")
+                .setContentTitle("Soshiant UGV I Active")
                 .setContentText("C Core Server, Butterworth IMU & Cameras running in background")
                 .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
                 .setOngoing(true)
