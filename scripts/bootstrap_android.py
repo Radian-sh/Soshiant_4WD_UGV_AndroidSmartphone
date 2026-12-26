@@ -37,12 +37,14 @@ def patch_gradle_kts(gradle_path: str, ndk_version: str):
         cmake_block = (
             "\n    externalNativeBuild {\n"
             "        cmake {\n"
-            '            path = file("../../../native/CMakeLists.txt")\n'
+            '            path = file("../../native/CMakeLists.txt")\n'
             '            version = "3.22.1"\n'
             "        }\n"
             "    }\n"
         )
         text = text.replace("buildTypes {", cmake_block + "\n    buildTypes {", 1)
+    else:
+        text = text.replace("../../../native/CMakeLists.txt", "../../native/CMakeLists.txt")
 
     if "ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES" not in text:
         abi_block = (
@@ -78,12 +80,14 @@ def patch_gradle_groovy(gradle_path: str, ndk_version: str):
         cmake_block = (
             "\n    externalNativeBuild {\n"
             "        cmake {\n"
-            '            path file("../../../native/CMakeLists.txt")\n'
+            '            path file("../../native/CMakeLists.txt")\n'
             '            version "3.22.1"\n'
             "        }\n"
             "    }\n"
         )
         text = text.replace("buildTypes {", cmake_block + "\n    buildTypes {", 1)
+    else:
+        text = text.replace("../../../native/CMakeLists.txt", "../../native/CMakeLists.txt")
 
     if "ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES" not in text:
         abi_block = (
@@ -183,6 +187,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ndk-version", default="27.0.12077973")
     args = parser.parse_args()
+
+    cmake_file = os.path.join("native", "CMakeLists.txt")
+    if not os.path.exists(cmake_file):
+        print(
+            f"[bootstrap] ERROR: {cmake_file} not found at repository root ({os.getcwd()})!",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     if not os.path.exists(os.path.join("android", "gradlew")):
         run([
